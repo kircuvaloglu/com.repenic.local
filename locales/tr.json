@@ -1,0 +1,38 @@
+{
+  "pair": {
+    "title": "Termostatı bağla",
+    "intro": "Termostatın yerel IP adresini, Tuya cihaz ID'sini ve local key'ini girin. Önce router'da termostata sabit IP verin.",
+    "ip": "IP adresi",
+    "id": "Cihaz ID",
+    "key": "Local key",
+    "connect": "Bağlan",
+    "connecting": "Bağlanıyor…",
+    "missing": "Lütfen tüm alanları doldurun.",
+    "key_length": "Local key tam olarak 16 karakter olmalı.",
+    "exists": "Bu termostat zaten eklenmiş.",
+    "not_thermostat": "Cihaz cevap verdi ama Repenic termostat gibi görünmüyor."
+  },
+  "device": {
+    "unreachable": "Termostata ulaşılamıyor, yeniden bağlanılıyor…",
+    "no_fault": "yok",
+    "schedule_unknown": "Henüz alınmadı. Termostat programı gönderince ya da Homey'den program ayarlanınca görünür.",
+    "schedule_needs_all": "Mevcut program henüz bilinmiyor. Önce bir kere 'her gün' için ayarlayın.",
+    "not_found": "Termostat ağda bulunamadı. Elektriğini ve WiFi bağlantısını kontrol edin."
+  },
+  "login": {
+    "title": "Smart Life ile bağlan",
+    "intro": "Kullanıcı Kodunuzu girin, sonra QR kodu Smart Life veya Tuya Smart uygulamasıyla okutun. Homey termostatın local key'ini bir kere okur ve termostatı ağınızda bulur. Sonrasında her şey yerel çalışır.",
+    "usercode": "Kullanıcı Kodu",
+    "usercode_hint": "Smart Life: Ben → ayarlar (dişli) → Hesap ve Güvenlik → Kullanıcı Kodu",
+    "usercode_missing": "Lütfen Kullanıcı Kodunuzu girin.",
+    "show_qr": "QR kodu göster",
+    "scan": "Smart Life → Ben → sağ üstteki tarama ikonu ile bu kodu okutun ve onaylayın.",
+    "waiting": "Okutulması bekleniyor…",
+    "reading": "Giriş yapıldı. Termostatlar okunuyor ve ağda aranıyor…",
+    "manual": "IP, cihaz ID ve local key'i elle gir",
+    "repaired": "Termostatın anahtarı ve IP'si güncellendi.",
+    "none_found": "Bu Smart Life hesabında Repenic termostat bulunamadı.",
+    "not_in_account": "Bu termostat bu Smart Life hesabında yok.",
+    "ip_unknown": "IP henüz bulunamadı"
+  }
+}

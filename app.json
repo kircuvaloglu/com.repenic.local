@@ -1,0 +1,607 @@
+{
+  "id": "com.repenic.local",
+  "version": "1.3.0",
+  "compatibility": ">=10.0.0",
+  "sdk": 3,
+  "platforms": ["local"],
+  "name": {
+    "en": "Repenic Local",
+    "tr": "Repenic Local"
+  },
+  "description": {
+    "en": "Control Repenic WiFi thermostats locally, without the Tuya cloud",
+    "tr": "Repenic WiFi termostatları Tuya bulutu olmadan yerel ağdan kontrol edin"
+  },
+  "category": ["climate"],
+  "permissions": [],
+  "brandColor": "#E8572A",
+  "images": {
+    "small": "/assets/images/small.png",
+    "large": "/assets/images/large.png",
+    "xlarge": "/assets/images/xlarge.png"
+  },
+  "author": {
+    "name": "Guray Kircuvaloglu"
+  },
+  "capabilities": {
+    "repenic_preset": {
+      "type": "enum",
+      "title": { "en": "Program", "tr": "Program" },
+      "getable": true,
+      "setable": true,
+      "uiComponent": "picker",
+      "values": [
+        { "id": "manual", "title": { "en": "Manual", "tr": "Manuel" } },
+        { "id": "program", "title": { "en": "Week program", "tr": "Haftalık program" } },
+        { "id": "eco", "title": { "en": "ECO", "tr": "ECO" } },
+        { "id": "boost", "title": { "en": "Boost", "tr": "Boost" } }
+      ],
+      "icon": "/assets/preset.svg"
+    },
+    "repenic_work_state": {
+      "type": "enum",
+      "title": { "en": "Status", "tr": "Durum" },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "values": [
+        { "id": "idle", "title": { "en": "Idle", "tr": "Beklemede" } },
+        { "id": "heating", "title": { "en": "Heating", "tr": "Isıtıyor" } },
+        { "id": "cooling", "title": { "en": "Cooling", "tr": "Soğutuyor" } },
+        { "id": "pending", "title": { "en": "Switching", "tr": "Geçiş yapıyor" } }
+      ],
+      "icon": "/assets/heating.svg"
+    },
+    "repenic_mode": {
+      "type": "enum",
+      "title": { "en": "Working mode", "tr": "Çalışma modu" },
+      "getable": true,
+      "setable": true,
+      "uiComponent": "picker",
+      "values": [
+        { "id": "heat", "title": { "en": "Heat", "tr": "Isıtma" } },
+        { "id": "cool", "title": { "en": "Cool", "tr": "Soğutma" } }
+      ],
+      "icon": "/assets/mode.svg"
+    },
+    "repenic_heating": {
+      "type": "boolean",
+      "title": { "en": "Heating", "tr": "Isıtıyor" },
+      "getable": true,
+      "setable": false,
+      "insights": true,
+      "insightsTitleTrue": { "en": "Heating started", "tr": "Isıtma başladı" },
+      "insightsTitleFalse": { "en": "Heating stopped", "tr": "Isıtma durdu" },
+      "uiComponent": "sensor",
+      "icon": "/assets/heating.svg"
+    },
+    "repenic_boost": {
+      "type": "enum",
+      "title": { "en": "Boost", "tr": "Boost" },
+      "getable": true,
+      "setable": true,
+      "uiComponent": "picker",
+      "values": [
+        { "id": "cancel", "title": { "en": "Off", "tr": "Kapalı" } },
+        { "id": "5min", "title": { "en": "5 min", "tr": "5 dk" } },
+        { "id": "10min", "title": { "en": "10 min", "tr": "10 dk" } },
+        { "id": "15min", "title": { "en": "15 min", "tr": "15 dk" } },
+        { "id": "20min", "title": { "en": "20 min", "tr": "20 dk" } },
+        { "id": "25min", "title": { "en": "25 min", "tr": "25 dk" } },
+        { "id": "30min", "title": { "en": "30 min", "tr": "30 dk" } }
+      ],
+      "icon": "/assets/boost.svg"
+    },
+    "repenic_boost_left": {
+      "type": "number",
+      "title": { "en": "Boost remaining", "tr": "Boost kalan süre" },
+      "getable": true,
+      "setable": false,
+      "units": { "en": "min", "tr": "dk" },
+      "decimals": 0,
+      "insights": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/boost.svg"
+    },
+    "repenic_window_detection": {
+      "type": "boolean",
+      "title": { "en": "Open window detection", "tr": "Açık pencere algılama" },
+      "getable": true,
+      "setable": true,
+      "uiComponent": "toggle",
+      "icon": "/assets/window.svg"
+    },
+    "repenic_window_open": {
+      "type": "boolean",
+      "title": { "en": "Window open", "tr": "Pencere açık" },
+      "getable": true,
+      "setable": false,
+      "insights": true,
+      "insightsTitleTrue": { "en": "Window opened", "tr": "Pencere açıldı" },
+      "insightsTitleFalse": { "en": "Window closed", "tr": "Pencere kapandı" },
+      "uiComponent": "sensor",
+      "icon": "/assets/window.svg"
+    },
+    "repenic_child_lock": {
+      "type": "boolean",
+      "title": { "en": "Child lock", "tr": "Çocuk kilidi" },
+      "getable": true,
+      "setable": true,
+      "uiComponent": "toggle",
+      "icon": "/assets/lock.svg"
+    }
+  },
+  "drivers": [
+    {
+      "id": "thermostat",
+      "name": { "en": "WiFi Thermostat", "tr": "WiFi Termostat" },
+      "class": "thermostat",
+      "platforms": ["local"],
+      "connectivity": ["lan"],
+      "capabilities": [
+        "onoff",
+        "target_temperature",
+        "measure_temperature",
+        "measure_humidity",
+        "repenic_preset",
+        "repenic_mode",
+        "repenic_work_state",
+        "repenic_heating",
+        "repenic_boost",
+        "repenic_boost_left",
+        "repenic_window_detection",
+        "repenic_window_open",
+        "repenic_child_lock"
+      ],
+      "capabilitiesOptions": {
+        "target_temperature": { "min": 5, "max": 35, "step": 0.5, "decimals": 1 },
+        "measure_temperature": { "decimals": 1 }
+      },
+      "images": {
+        "small": "/drivers/thermostat/assets/images/small.png",
+        "large": "/drivers/thermostat/assets/images/large.png",
+        "xlarge": "/drivers/thermostat/assets/images/xlarge.png"
+      },
+      "pair": [
+        { "id": "login", "navigation": { "next": "list_devices" } },
+        { "id": "list_devices", "template": "list_devices", "navigation": { "next": "add_devices" } },
+        { "id": "add_devices", "template": "add_devices" },
+        { "id": "configure" }
+      ],
+      "repair": [
+        { "id": "login" }
+      ],
+      "settings": [
+        {
+          "type": "group",
+          "label": { "en": "Connection", "tr": "Bağlantı" },
+          "children": [
+            {
+              "id": "ip",
+              "type": "text",
+              "label": { "en": "IP address", "tr": "IP adresi" },
+              "value": "",
+              "hint": { "en": "Give the thermostat a fixed IP in your router.", "tr": "Termostata router'da sabit IP verin." }
+            },
+            {
+              "id": "device_id",
+              "type": "text",
+              "label": { "en": "Device ID", "tr": "Cihaz ID" },
+              "value": ""
+            },
+            {
+              "id": "local_key",
+              "type": "password",
+              "label": { "en": "Local key", "tr": "Local key" },
+              "value": "",
+              "hint": { "en": "Changes when the thermostat is re-paired in the app.", "tr": "Termostat uygulamada yeniden eşlenirse değişir." }
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "label": { "en": "Installation", "tr": "Kurulum" },
+          "children": [
+            {
+              "id": "equipment_type",
+              "type": "dropdown",
+              "label": { "en": "Equipment type", "tr": "Cihaz tipi" },
+              "value": "water",
+              "values": [
+                { "id": "water", "label": { "en": "Water (boiler / combi)", "tr": "Su (kombi / kazan)" } },
+                { "id": "electric", "label": { "en": "Electric", "tr": "Elektrikli" } }
+              ]
+            },
+            {
+              "id": "sensor",
+              "type": "dropdown",
+              "label": { "en": "Temperature sensor", "tr": "Sıcaklık sensörü" },
+              "value": "internal",
+              "values": [
+                { "id": "internal", "label": { "en": "Air sensor (built-in)", "tr": "Hava sensörü (dahili)" } },
+                { "id": "floor", "label": { "en": "Floor sensor", "tr": "Zemin sensörü" } },
+                { "id": "internal_floor", "label": { "en": "Air + floor sensor", "tr": "Hava + zemin sensörü" } }
+              ],
+              "hint": {
+                "en": "Floor modes need a floor probe connected to the thermostat.",
+                "tr": "Zemin seçenekleri için termostata zemin sensörü bağlı olmalı."
+              }
+            },
+            {
+              "id": "temp_correction",
+              "type": "number",
+              "label": { "en": "Temperature correction", "tr": "Sıcaklık düzeltme" },
+              "value": 0,
+              "min": -10,
+              "max": 10,
+              "step": 0.5,
+              "units": { "en": "°C" }
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "label": { "en": "Temperature limits", "tr": "Sıcaklık sınırları" },
+          "children": [
+            {
+              "id": "max_heat_temp",
+              "type": "number",
+              "label": { "en": "Max heat temperature", "tr": "En yüksek ısıtma sıcaklığı" },
+              "value": 35,
+              "min": 5,
+              "max": 40,
+              "step": 0.5,
+              "units": { "en": "°C" }
+            },
+            {
+              "id": "min_cool_temp",
+              "type": "number",
+              "label": { "en": "Min cool temperature", "tr": "En düşük soğutma sıcaklığı" },
+              "value": 10,
+              "min": 5,
+              "max": 40,
+              "step": 0.5,
+              "units": { "en": "°C" }
+            },
+            {
+              "id": "frost_protection",
+              "type": "number",
+              "label": { "en": "Frost protection", "tr": "Donma koruması" },
+              "value": 5,
+              "min": 5,
+              "max": 10,
+              "step": 0.5,
+              "units": { "en": "°C" },
+              "hint": { "en": "Shown with the ◰ icon in the Smart Life app (5–10 °C).", "tr": "Smart Life'ta ◰ ikonuyla görünen ayar (5–10 °C)." }
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "label": { "en": "Display", "tr": "Ekran" },
+          "children": [
+            {
+              "id": "screen_on_time",
+              "type": "dropdown",
+              "label": { "en": "Screen on time", "tr": "Ekran açık kalma süresi" },
+              "value": "permanent",
+              "values": [
+                { "id": "permanent", "label": { "en": "Always on", "tr": "Sürekli açık" } },
+                { "id": "10s", "label": { "en": "10 seconds", "tr": "10 saniye" } },
+                { "id": "30s", "label": { "en": "30 seconds", "tr": "30 saniye" } },
+                { "id": "60s", "label": { "en": "60 seconds", "tr": "60 saniye" } }
+              ]
+            },
+            {
+              "id": "working_backlight",
+              "type": "number",
+              "label": { "en": "Working backlight", "tr": "Çalışma parlaklığı" },
+              "value": 100,
+              "min": 1,
+              "max": 100,
+              "units": { "en": "%" }
+            },
+            {
+              "id": "standby_backlight",
+              "type": "number",
+              "label": { "en": "Standby backlight", "tr": "Bekleme parlaklığı" },
+              "value": 100,
+              "min": 0,
+              "max": 100,
+              "units": { "en": "%" }
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "label": { "en": "Diagnostics", "tr": "Tanılama" },
+          "children": [
+            {
+              "id": "schedule",
+              "type": "label",
+              "label": { "en": "Week program (heat)", "tr": "Haftalık program (ısıtma)" },
+              "value": "-"
+            },
+            {
+              "id": "schedule_cool",
+              "type": "label",
+              "label": { "en": "Week program (cool)", "tr": "Haftalık program (soğutma)" },
+              "value": "-"
+            },
+            {
+              "id": "fault",
+              "type": "label",
+              "label": { "en": "Fault flags", "tr": "Hata bayrakları" },
+              "value": "-"
+            },
+            {
+              "id": "raw_dps",
+              "type": "label",
+              "label": { "en": "Raw data points", "tr": "Ham veri noktaları" },
+              "value": "-"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "flow": {
+    "triggers": [
+      {
+        "id": "heating_started",
+        "title": { "en": "Heating started", "tr": "Isıtma başladı" },
+        "args": [{ "type": "device", "name": "device", "filter": "driver_id=thermostat" }]
+      },
+      {
+        "id": "heating_stopped",
+        "title": { "en": "Heating stopped", "tr": "Isıtma durdu" },
+        "args": [{ "type": "device", "name": "device", "filter": "driver_id=thermostat" }]
+      },
+      {
+        "id": "window_opened",
+        "title": { "en": "Open window detected", "tr": "Açık pencere algılandı" },
+        "args": [{ "type": "device", "name": "device", "filter": "driver_id=thermostat" }]
+      },
+      {
+        "id": "window_closed",
+        "title": { "en": "Window closed again", "tr": "Pencere tekrar kapandı" },
+        "args": [{ "type": "device", "name": "device", "filter": "driver_id=thermostat" }]
+      },
+      {
+        "id": "mode_changed",
+        "title": { "en": "Working mode changed", "tr": "Çalışma modu değişti" },
+        "tokens": [
+          { "name": "mode", "type": "string", "title": { "en": "Mode", "tr": "Mod" }, "example": "heat" }
+        ],
+        "args": [{ "type": "device", "name": "device", "filter": "driver_id=thermostat" }]
+      },
+      {
+        "id": "preset_changed",
+        "title": { "en": "Program changed", "tr": "Program değişti" },
+        "tokens": [
+          { "name": "preset", "type": "string", "title": { "en": "Program", "tr": "Program" }, "example": "eco" }
+        ],
+        "args": [{ "type": "device", "name": "device", "filter": "driver_id=thermostat" }]
+      },
+      {
+        "id": "work_state_changed",
+        "title": { "en": "Status changed", "tr": "Durum değişti" },
+        "tokens": [
+          { "name": "state", "type": "string", "title": { "en": "Status", "tr": "Durum" }, "example": "heating" }
+        ],
+        "args": [{ "type": "device", "name": "device", "filter": "driver_id=thermostat" }]
+      },
+      {
+        "id": "boost_finished",
+        "title": { "en": "Boost finished", "tr": "Boost bitti" },
+        "args": [{ "type": "device", "name": "device", "filter": "driver_id=thermostat" }]
+      },
+      {
+        "id": "fault_changed",
+        "title": { "en": "Fault status changed", "tr": "Hata durumu değişti" },
+        "tokens": [
+          { "name": "faults", "type": "string", "title": { "en": "Faults", "tr": "Hatalar" }, "example": "floor_sensor_err" }
+        ],
+        "args": [{ "type": "device", "name": "device", "filter": "driver_id=thermostat" }]
+      }
+    ],
+    "conditions": [
+      {
+        "id": "is_heating",
+        "title": { "en": "Is !{{|not}} heating", "tr": "Isıtıyor !{{|değil}}" },
+        "args": [{ "type": "device", "name": "device", "filter": "driver_id=thermostat" }]
+      },
+      {
+        "id": "mode_is",
+        "title": { "en": "Working mode !{{is|is not}}", "tr": "Çalışma modu !{{|değil}}" },
+        "titleFormatted": { "en": "Working mode !{{is|is not}} [[mode]]", "tr": "Çalışma modu [[mode]] !{{|değil}}" },
+        "args": [
+          { "type": "device", "name": "device", "filter": "driver_id=thermostat" },
+          {
+            "type": "dropdown",
+            "name": "mode",
+            "values": [
+              { "id": "heat", "label": { "en": "Heat", "tr": "Isıtma" } },
+              { "id": "cool", "label": { "en": "Cool", "tr": "Soğutma" } }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "preset_is",
+        "title": { "en": "Program !{{is|is not}}", "tr": "Program !{{|değil}}" },
+        "titleFormatted": { "en": "Program !{{is|is not}} [[preset]]", "tr": "Program [[preset]] !{{|değil}}" },
+        "args": [
+          { "type": "device", "name": "device", "filter": "driver_id=thermostat" },
+          {
+            "type": "dropdown",
+            "name": "preset",
+            "values": [
+              { "id": "manual", "label": { "en": "Manual", "tr": "Manuel" } },
+              { "id": "program", "label": { "en": "Week program", "tr": "Haftalık program" } },
+              { "id": "eco", "label": { "en": "ECO", "tr": "ECO" } },
+              { "id": "boost", "label": { "en": "Boost", "tr": "Boost" } }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "boost_active",
+        "title": { "en": "Boost is !{{|not}} active", "tr": "Boost !{{aktif|aktif değil}}" },
+        "args": [{ "type": "device", "name": "device", "filter": "driver_id=thermostat" }]
+      },
+      {
+        "id": "window_is_open",
+        "title": { "en": "Window is !{{open|closed}}", "tr": "Pencere !{{açık|kapalı}}" },
+        "args": [{ "type": "device", "name": "device", "filter": "driver_id=thermostat" }]
+      },
+      {
+        "id": "child_lock_on",
+        "title": { "en": "Child lock is !{{on|off}}", "tr": "Çocuk kilidi !{{açık|kapalı}}" },
+        "args": [{ "type": "device", "name": "device", "filter": "driver_id=thermostat" }]
+      }
+    ],
+    "actions": [
+      {
+        "id": "set_preset",
+        "title": { "en": "Set program", "tr": "Programı ayarla" },
+        "titleFormatted": { "en": "Set program to [[preset]]", "tr": "Programı [[preset]] yap" },
+        "args": [
+          { "type": "device", "name": "device", "filter": "driver_id=thermostat" },
+          {
+            "type": "dropdown",
+            "name": "preset",
+            "values": [
+              { "id": "manual", "label": { "en": "Manual", "tr": "Manuel" } },
+              { "id": "program", "label": { "en": "Week program", "tr": "Haftalık program" } },
+              { "id": "eco", "label": { "en": "ECO", "tr": "ECO" } }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "set_mode",
+        "title": { "en": "Set working mode", "tr": "Çalışma modunu ayarla" },
+        "titleFormatted": { "en": "Set working mode to [[mode]]", "tr": "Çalışma modunu [[mode]] yap" },
+        "args": [
+          { "type": "device", "name": "device", "filter": "driver_id=thermostat" },
+          {
+            "type": "dropdown",
+            "name": "mode",
+            "values": [
+              { "id": "heat", "label": { "en": "Heat", "tr": "Isıtma" } },
+              { "id": "cool", "label": { "en": "Cool", "tr": "Soğutma" } }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "start_boost",
+        "title": { "en": "Start boost", "tr": "Boost başlat" },
+        "titleFormatted": { "en": "Start boost for [[duration]]", "tr": "[[duration]] boost başlat" },
+        "args": [
+          { "type": "device", "name": "device", "filter": "driver_id=thermostat" },
+          {
+            "type": "dropdown",
+            "name": "duration",
+            "values": [
+              { "id": "5min", "label": { "en": "5 minutes", "tr": "5 dakika" } },
+              { "id": "10min", "label": { "en": "10 minutes", "tr": "10 dakika" } },
+              { "id": "15min", "label": { "en": "15 minutes", "tr": "15 dakika" } },
+              { "id": "20min", "label": { "en": "20 minutes", "tr": "20 dakika" } },
+              { "id": "25min", "label": { "en": "25 minutes", "tr": "25 dakika" } },
+              { "id": "30min", "label": { "en": "30 minutes", "tr": "30 dakika" } }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "stop_boost",
+        "title": { "en": "Stop boost", "tr": "Boost durdur" },
+        "args": [{ "type": "device", "name": "device", "filter": "driver_id=thermostat" }]
+      },
+      {
+        "id": "set_child_lock",
+        "title": { "en": "Set child lock", "tr": "Çocuk kilidini ayarla" },
+        "titleFormatted": { "en": "Turn child lock [[state]]", "tr": "Çocuk kilidini [[state]]" },
+        "args": [
+          { "type": "device", "name": "device", "filter": "driver_id=thermostat" },
+          {
+            "type": "dropdown",
+            "name": "state",
+            "values": [
+              { "id": "on", "label": { "en": "on", "tr": "aç" } },
+              { "id": "off", "label": { "en": "off", "tr": "kapat" } }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "set_window_detection",
+        "title": { "en": "Set open window detection", "tr": "Açık pencere algılamayı ayarla" },
+        "titleFormatted": { "en": "Turn open window detection [[state]]", "tr": "Açık pencere algılamayı [[state]]" },
+        "args": [
+          { "type": "device", "name": "device", "filter": "driver_id=thermostat" },
+          {
+            "type": "dropdown",
+            "name": "state",
+            "values": [
+              { "id": "on", "label": { "en": "on", "tr": "aç" } },
+              { "id": "off", "label": { "en": "off", "tr": "kapat" } }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "set_backlight",
+        "title": { "en": "Set screen brightness", "tr": "Ekran parlaklığını ayarla" },
+        "titleFormatted": { "en": "Set [[which]] brightness to [[level]]%", "tr": "[[which]] parlaklığını %[[level]] yap" },
+        "args": [
+          { "type": "device", "name": "device", "filter": "driver_id=thermostat" },
+          {
+            "type": "dropdown",
+            "name": "which",
+            "values": [
+              { "id": "working", "label": { "en": "working", "tr": "Çalışma" } },
+              { "id": "standby", "label": { "en": "standby", "tr": "Bekleme" } }
+            ]
+          },
+          { "type": "range", "name": "level", "min": 0, "max": 100, "step": 1, "label": "%" }
+        ]
+      },
+      {
+        "id": "set_schedule",
+        "title": { "en": "Set week program", "tr": "Haftalık programı ayarla" },
+        "titleFormatted": { "en": "Set program of [[days]] to [[program]]", "tr": "[[days]] programını [[program]] yap" },
+        "hint": {
+          "en": "Six switch points, e.g. 06:00=20, 08:00=15, 11:30=20, 13:30=15, 17:00=22, 22:00=15",
+          "tr": "Altı geçiş noktası, örn. 06:00=20, 08:00=15, 11:30=20, 13:30=15, 17:00=22, 22:00=15"
+        },
+        "args": [
+          { "type": "device", "name": "device", "filter": "driver_id=thermostat" },
+          {
+            "type": "dropdown",
+            "name": "days",
+            "values": [
+              { "id": "all", "label": { "en": "every day", "tr": "her gün" } },
+              { "id": "weekdays", "label": { "en": "weekdays", "tr": "hafta içi" } },
+              { "id": "weekend", "label": { "en": "weekend", "tr": "hafta sonu" } },
+              { "id": "1", "label": { "en": "Monday", "tr": "Pazartesi" } },
+              { "id": "2", "label": { "en": "Tuesday", "tr": "Salı" } },
+              { "id": "3", "label": { "en": "Wednesday", "tr": "Çarşamba" } },
+              { "id": "4", "label": { "en": "Thursday", "tr": "Perşembe" } },
+              { "id": "5", "label": { "en": "Friday", "tr": "Cuma" } },
+              { "id": "6", "label": { "en": "Saturday", "tr": "Cumartesi" } },
+              { "id": "7", "label": { "en": "Sunday", "tr": "Pazar" } }
+            ]
+          },
+          {
+            "type": "text",
+            "name": "program",
+            "placeholder": { "en": "06:00=20, 08:00=15, 11:30=20, 13:30=15, 17:00=22, 22:00=15" }
+          }
+        ]
+      }
+    ]
+  }
+}

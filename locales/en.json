@@ -1,0 +1,38 @@
+{
+  "pair": {
+    "title": "Connect thermostat",
+    "intro": "Enter the thermostat's local IP address, Tuya device ID and local key. Give the thermostat a fixed IP address in your router first.",
+    "ip": "IP address",
+    "id": "Device ID",
+    "key": "Local key",
+    "connect": "Connect",
+    "connecting": "Connecting…",
+    "missing": "Please fill in all fields.",
+    "key_length": "The local key must be exactly 16 characters.",
+    "exists": "This thermostat has already been added.",
+    "not_thermostat": "The device answered, but it does not look like a Repenic thermostat."
+  },
+  "device": {
+    "unreachable": "Thermostat not reachable, reconnecting…",
+    "no_fault": "none",
+    "schedule_unknown": "Not received yet. It appears after the thermostat reports it or after a program is set from Homey.",
+    "schedule_needs_all": "The current program is not known yet. Set it once for every day first.",
+    "not_found": "Thermostat not found on the network. Check that it is powered and on WiFi."
+  },
+  "login": {
+    "title": "Connect with Smart Life",
+    "intro": "Enter your User Code, then scan the QR code with the Smart Life or Tuya Smart app. Homey reads the thermostat's local key once and finds it on your network. After that, everything runs locally.",
+    "usercode": "User Code",
+    "usercode_hint": "Smart Life: Me → settings (gear) → Account and Security → User Code",
+    "usercode_missing": "Please enter your User Code.",
+    "show_qr": "Show QR code",
+    "scan": "Open Smart Life → Me → scan icon (top right), scan this code and confirm.",
+    "waiting": "Waiting for the scan…",
+    "reading": "Logged in. Reading thermostats and searching the network…",
+    "manual": "Enter IP, device ID and local key manually",
+    "repaired": "Thermostat key and IP updated.",
+    "none_found": "No Repenic thermostat was found in this Smart Life account.",
+    "not_in_account": "This thermostat is not in this Smart Life account.",
+    "ip_unknown": "IP not found yet"
+  }
+}

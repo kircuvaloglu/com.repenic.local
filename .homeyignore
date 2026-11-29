@@ -1,0 +1,10 @@
+.venv
+__pycache__
+*.py
+tuya_devices.json
+tuya_login_qr.png
+.homeybuild
+logs
+tools
+README.md
+LICENSE

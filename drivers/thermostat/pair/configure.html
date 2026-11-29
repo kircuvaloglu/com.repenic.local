@@ -1,0 +1,43 @@
+<header class="homey-header">
+  <h1 class="homey-title" data-i18n="pair.title"></h1>
+  <p class="homey-subtitle" data-i18n="pair.intro"></p>
+</header>
+
+<form class="homey-form" id="form" onsubmit="return false">
+  <div class="homey-form-group">
+    <label class="homey-form-label" for="ip" data-i18n="pair.ip"></label>
+    <input class="homey-form-input" id="ip" type="text" placeholder="192.168.1.50" autocomplete="off" />
+  </div>
+  <div class="homey-form-group">
+    <label class="homey-form-label" for="id" data-i18n="pair.id"></label>
+    <input class="homey-form-input" id="id" type="text" placeholder="bfxxxxxxxxxxxxxxxxxxxx" autocomplete="off" autocapitalize="off" />
+  </div>
+  <div class="homey-form-group">
+    <label class="homey-form-label" for="key" data-i18n="pair.key"></label>
+    <input class="homey-form-input" id="key" type="password" maxlength="16" autocomplete="off" autocapitalize="off" />
+  </div>
+  <button class="homey-button-primary-full" id="connect" data-i18n="pair.connect"></button>
+</form>
+
+<script type="application/javascript">
+  const button = document.getElementById('connect');
+
+  button.addEventListener('click', async () => {
+    const data = {
+      ip: document.getElementById('ip').value.trim(),
+      id: document.getElementById('id').value.trim(),
+      key: document.getElementById('key').value,
+    };
+    button.disabled = true;
+    button.textContent = Homey.__('pair.connecting');
+    try {
+      const device = await Homey.emit('connect', data);
+      await Homey.createDevice(device);
+      Homey.done();
+    } catch (err) {
+      Homey.alert(err.message || String(err), 'error');
+      button.disabled = false;
+      button.textContent = Homey.__('pair.connect');
+    }
+  });
+</script>

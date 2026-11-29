@@ -1,0 +1,68 @@
+<header class="homey-header">
+  <h1 class="homey-title" data-i18n="login.title"></h1>
+  <p class="homey-subtitle" data-i18n="login.intro"></p>
+</header>
+
+<div id="step-code">
+  <form class="homey-form" onsubmit="return false">
+    <div class="homey-form-group">
+      <label class="homey-form-label" for="usercode" data-i18n="login.usercode"></label>
+      <input class="homey-form-input" id="usercode" type="text" autocomplete="off" autocapitalize="off" />
+      <p class="homey-form-hint" data-i18n="login.usercode_hint"></p>
+    </div>
+    <button class="homey-button-primary-full" id="show-qr" data-i18n="login.show_qr"></button>
+  </form>
+  <p style="text-align:center;margin-top:16px">
+    <a href="#" id="manual" data-i18n="login.manual"></a>
+  </p>
+</div>
+
+<div id="step-qr" style="display:none;text-align:center">
+  <img id="qr" alt="QR" style="width:240px;height:240px;margin:8px auto;display:block;background:#fff;padding:8px;border-radius:8px" />
+  <p id="qr-hint" data-i18n="login.scan"></p>
+  <p id="status" style="opacity:.7"></p>
+</div>
+
+<script type="application/javascript">
+  const $ = id => document.getElementById(id);
+
+  Homey.emit('load_usercode').then(code => { if (code) $('usercode').value = code; }).catch(() => {});
+
+  $('manual').addEventListener('click', e => {
+    e.preventDefault();
+    Homey.showView('configure');
+  });
+
+  $('show-qr').addEventListener('click', async () => {
+    const code = $('usercode').value.trim();
+    if (!code) return Homey.alert(Homey.__('login.usercode_missing'), 'error');
+    $('show-qr').disabled = true;
+    try {
+      const dataUrl = await Homey.emit('usercode', code);
+      $('qr').src = dataUrl;
+      $('step-code').style.display = 'none';
+      $('step-qr').style.display = 'block';
+      $('status').textContent = Homey.__('login.waiting');
+    } catch (err) {
+      Homey.alert(err.message || String(err), 'error');
+      $('show-qr').disabled = false;
+    }
+  });
+
+  Homey.on('login_progress', text => { $('status').textContent = text; });
+
+  Homey.on('login_success', ({ mode }) => {
+    if (mode === 'repair') {
+      Homey.alert(Homey.__('login.repaired'), 'info').then(() => Homey.done());
+    } else {
+      Homey.nextView();
+    }
+  });
+
+  Homey.on('login_error', message => {
+    Homey.alert(message, 'error');
+    $('step-qr').style.display = 'none';
+    $('step-code').style.display = 'block';
+    $('show-qr').disabled = false;
+  });
+</script>

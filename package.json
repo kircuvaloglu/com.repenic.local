@@ -1,0 +1,11 @@
+{
+  "name": "com.repenic.local",
+  "version": "1.0.0",
+  "description": "Local control for Repenic (Tuya protocol 3.5) WiFi thermostats on Homey Pro",
+  "main": "app.js",
+  "author": "Guray Kircuvaloglu",
+  "license": "ISC",
+  "dependencies": {
+    "qrcode": "^1.5.4"
+  }
+}
