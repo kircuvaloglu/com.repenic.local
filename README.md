@@ -60,7 +60,7 @@ If the thermostat is ever re-paired in Smart Life its local key changes. Use **R
 
 ## Wiring note
 
-The output (L' / N') is **switched 230 V**, not a volt-free contact. It drives a heating mat or 230 V valve actuators directly. A combi boiler's room thermostat input needs a 230 V relay in between. Normally open (NO) and normally closed (NC) actuators both connect to L' / N': choose the type on the thermostat under **Installer → Valve type** (hold the screen for 5 s to open the menu). This setting is not exposed over WiFi. If no floor or external sensor is connected, set those sensor types to *Not wired* in the same menu. Wiring must be done by a qualified electrician.
+The output (L' / N') is **switched 230 V**, not a volt-free contact. It drives a heating mat or 230 V valve actuators directly. Maximum load: **16 A (3680 W) for electric underfloor heating, 3 A for water underfloor heating**. Check with Repenic before using it to control a boiler. Normally open (NO) and normally closed (NC) actuators both connect to L' / N': choose the type on the thermostat under **Installer → Valve type** (hold the screen for 5 s to open the menu). This setting is not exposed over WiFi. If no floor or external sensor is connected, set those sensor types to *Not wired* in the same menu. Wiring must be done by a qualified electrician.
 
 ## Data points
 
